@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101828">
+<meta name="description" content="Download the free HTTP & Networking PDF from Bridge With Code. No sign-up required.">
+<title>HTTP & Networking | Bridge With Code</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#14223a;--muted:#65738a;--blue:#2459dc;--line:#dce5ef}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 18px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#eef3fa;color:var(--ink)}
+main{width:min(100%,440px)}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 18px 48px #203c6715}
+.hero{padding:30px 26px 28px;background:linear-gradient(145deg,#101828,#172e52);color:#fff}
+.brand{font-size:12px;font-weight:750;letter-spacing:2px;color:#c1d6f8;margin:0 0 33px}
+.document{display:flex;align-items:center;justify-content:center;width:66px;height:82px;border-radius:10px;background:#e9f1ff;color:#254fba;box-shadow:0 8px 18px #0003;position:relative;margin-bottom:23px;font-weight:800;font-size:17px;letter-spacing:.7px}
+.document:before{content:"";position:absolute;left:14px;right:14px;top:21px;height:2px;background:#9db6eb;box-shadow:0 7px 0 #9db6eb,0 14px 0 #9db6eb}
+.document span{margin-top:35px}
+h1{font-size:clamp(29px,8vw,37px);line-height:1.08;letter-spacing:-1.2px;margin:0 0 12px}
+.intro{font-size:15px;line-height:1.6;margin:0;color:#d8e5fa}
+.content{padding:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:20px;color:var(--muted);font-size:13px;font-weight:600}
+.meta span:before{content:"✓";color:#19835a;font-weight:800;margin-right:5px}
+.action{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;text-decoration:none;text-align:center;padding:15px 16px;font-size:16px;font-weight:750;background:var(--blue);color:#fff;box-shadow:0 4px 12px #2459dc26}
+.action:hover{background:#1947be}
+.action:focus-visible,.secondary:focus-visible,.help a:focus-visible{outline:3px solid #88b4ff;outline-offset:3px}
+.secondary{display:block;margin:15px 0 0;text-align:center;color:#2455bd;font-size:14px;font-weight:650;text-underline-offset:3px}
+.help{border-top:1px solid var(--line);margin:24px 0 0;padding-top:18px;color:var(--muted);font-size:13px;line-height:1.6;text-align:left}
+.help strong{color:var(--ink)}
+.help a{color:#2455bd;text-underline-offset:3px}
+footer{text-align:center;color:#69798e;font-size:12px;margin:20px 0 0}
+@media(max-width:360px){.hero,.content{padding:22px 18px}.brand{margin-bottom:24px}}
+</style>
+</head>
+<body>
+<main>
+  <article class="card">
+    <header class="hero">
+      <p class="brand">BRIDGE WITH CODE</p>
+      <div class="document" aria-hidden="true"><span>PDF</span></div>
+      <h1>HTTP &amp;<br>Networking</h1>
+      <p class="intro">Your free reference guide to HTTP and networking fundamentals.</p>
+    </header>
+    <section class="content" aria-label="Download resource">
+      <div class="meta"><span>Free PDF</span><span>No sign-up required</span></div>
+      <a id="download" class="action" href="./HTTP%20%26%20NETWORKING.pdf" download="http-networking.pdf">↓&nbsp; Download free PDF</a>
+      <a class="secondary" href="https://github.com/iamPerfPro/resources/blob/main/HTTP%20%26%20NETWORKING.pdf">View PDF on GitHub</a>
+      <div class="help"><strong>Having trouble downloading?</strong><br>If you're in Instagram, open the browser menu (…) and choose to open this page in your external browser. You can also <a href="https://raw.githubusercontent.com/iamPerfPro/resources/main/HTTP%20%26%20NETWORKING.pdf">open the direct PDF link</a>.</div>
+    </section>
+  </article>
+  <footer>Bridge With Code</footer>
+</main>
+<script>
+// When previewing this HTML locally, use the existing public PDF.
+// On GitHub Pages, keep the primary download same-origin for better browser compatibility.
+if (location.protocol === 'file:') {
+  const link = document.getElementById('download');
+  link.href = 'https://raw.githubusercontent.com/iamPerfPro/resources/main/HTTP%20%26%20NETWORKING.pdf';
+  link.removeAttribute('download');
+}
+</script>
+</body>
+</html>
