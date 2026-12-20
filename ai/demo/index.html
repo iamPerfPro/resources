@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f5ef">
+<title>Choose a CV review time · Appointment demo | Bridge With Code</title>
+<meta name="description" content="Try a sample appointment website. Pick a time, review the appointment and test a double booking. No personal details or real reservations.">
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#1c1917;background:#f8f5ef;--ink:#1c1917;--quiet:#615c55;--line:#ded9d0;--hot:#ff8044;--deep:#9a360c;--peach:#fff0e7}
+body{margin:0;padding:22px 15px 30px}
+main{max-width:550px;margin:auto}
+header,footer,.bar,.steps,.picker,.row,.actions,.day,.slot{display:flex;align-items:center}
+header,footer,.bar,.row{justify-content:space-between;gap:12px}
+header,footer{flex-wrap:wrap}
+header{margin:0 2px 17px}
+.brand{letter-spacing:1.6px;font-size:12px;font-weight:800}
+.brand:before{content:"";display:inline-block;background:var(--hot);width:9px;height:9px;border-radius:2px;margin-right:8px}
+a,button,select,input{font:inherit;color:inherit}
+a{text-underline-offset:3px}
+button,select{cursor:pointer;background:white;font-weight:650;border:1px solid var(--line);min-height:46px;padding:10px 13px;border-radius:10px}
+button:disabled{cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #006499;outline-offset:3px}
+button:hover:enabled{border-color:var(--deep)}
+h2:focus{outline:none}
+.reset{padding:3px 0;min-height:32px;background:none;border:none;border-radius:0;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+article{background:white;box-shadow:0 12px 45px #2913010b;border:1px solid #dfd9ce;border-radius:20px;overflow:hidden}
+.hero{background:var(--ink);color:white;padding:21px 25px 20px}
+.hero svg{color:var(--hot);width:50px;height:50px;flex:none}
+.flag{color:#ffac83;text-transform:uppercase;font-size:11px;letter-spacing:1.4px;font-weight:750;margin:0 0 5px}
+h1,h2,p{margin:0}
+h1{font-size:31px;line-height:1.2;letter-spacing:-1px}
+.sub{font-size:14px;color:#e6e0da;margin-top:5px}
+.steps{gap:10px;font-weight:650;font-size:13px;padding:16px 25px;color:var(--quiet);border-bottom:1px solid var(--line)}
+.steps i{height:1px;flex:1;background:var(--line)}
+.steps b{color:var(--deep)}
+#panel{padding:20px 25px 22px}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.45px;margin:0 0 12px}
+.mini{font-size:13px;color:var(--quiet);margin-top:6px}
+.days,.times{display:grid;gap:9px}
+.days{grid-template-columns:repeat(3,1fr)}
+.times{grid-template-columns:repeat(2,1fr)}
+.day{flex-direction:column;gap:3px;justify-content:center;padding:10px 4px;font-size:16px}
+.day span,.slot small{font-size:12px;font-weight:500}
+.day[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.day[aria-pressed=true] span{color:#ffbd9b}
+.slot{justify-content:space-between;padding:11px 12px;gap:4px;font-size:16px}
+.slot small{color:#316554;font-weight:600}
+.slot[aria-pressed=true]{color:var(--deep);border-color:#ba4815;background:var(--peach);box-shadow:inset 0 0 0 1px #ba4815}
+.slot[aria-pressed=true] small{color:inherit}
+.slot:disabled{background:#f3f2ef;border-color:#f3f2ef;color:#716d66;font-weight:500}
+.slot:disabled small{color:#716d66}
+.slot:disabled span{text-decoration:line-through}
+.group{font-size:15px;margin:18px 0 8px;font-weight:700}
+.picker,.actions{gap:9px}
+.picker select{flex:1;min-width:0;font-size:16px;font-weight:450;padding:10px 6px}
+.picker button{color:var(--deep);font-size:14px;border-color:#e7c1a9;background:var(--peach)}
+.primary{background:var(--hot);border-color:transparent;min-height:50px;width:100%;font-size:16px;font-weight:750}
+.primary:disabled{background:#e9e6e0;color:#6b655f}
+.actions{margin-top:18px}
+.actions button:first-child:not(:last-child){flex:none}
+.msg{padding:12px 14px;background:#f6f4ef;font-size:14px;border-radius:10px;margin-top:15px;color:#4b463f}
+.msg strong{display:block;color:var(--ink);margin-bottom:3px}
+.warn{background:var(--peach);color:#8d2f07;border-left:3px solid var(--hot)}
+.lead{margin-bottom:18px;color:#504a44;font-size:15px}
+.row{border-bottom:1px solid var(--line);padding:13px 0}
+.row span{color:var(--quiet)}
+.row b{text-align:right}
+.test{display:flex;gap:10px;align-items:flex-start;background:#f7f5f1;border-radius:10px;margin:20px 0;padding:14px;cursor:pointer;font-size:14px}
+.test input{flex:none;margin:1px 0;width:19px;height:19px;accent-color:var(--ink)}
+.test b{display:block;font-size:15px}
+.tick{border-radius:50%;width:50px;height:50px;background:#d8f2e6;color:#185338;display:grid;place-items:center;font-size:28px;font-weight:700;margin-bottom:18px}
+footer{font-size:14px;font-weight:600;padding:15px 4px 8px}
+[hidden]{display:none!important}
+@media(max-width:420px){body{padding:12px 10px 24px}.steps,#panel,.hero{padding-left:16px;padding-right:16px}.steps{font-size:12px;gap:7px}.day{font-size:14px}.slot{padding:10px 8px;font-size:14px}.slot small{font-size:11px}.picker button{padding:8px;font-size:13px}.primary{font-size:15px}.actions button{padding:10px 8px}.times,.days{gap:6px}.row{font-size:14px}header{margin-bottom:10px}}
+@media(max-width:350px){.slot{flex-direction:column}.picker,.actions{align-items:stretch;flex-direction:column}.picker select{width:100%}.brand{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">BRIDGE WITH CODE</span><button class="reset" data-act="reset">Reset demo</button></header>
+<article>
+<div class="hero bar">
+<div><p class="flag">Demo only · No real bookings</p><h1>CV review</h1><p class="sub">30 minutes · Online · India time (IST)</p></div>
+<svg viewBox="0 0 50 50" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="9" width="42" height="36" rx="7"/><path d="M4 20h42M15 5v9M35 5v9M17 32l5 5 11-11"/></svg>
+</div>
+<div class="steps" id="steps" aria-label="Appointment steps"></div>
+<div id="panel"></div>
+</article>
+<footer id="extras" hidden><a href="https://iamperfpro.github.io/resources/ai/">Back to the ebook</a><a href="index.html" download="index.html">Save demo website</a></footer>
+<p class="mini">The demo uses fixed rules. Your selections stay in this tab. Refresh to start over.</p>
+<noscript>Turn on JavaScript to try the example.</noscript>
+</main>
+<script>
+'use strict';
+const days=['Tue 12 Jan','Wed 13 Jan','Thu 14 Jan'];
+const times=['10:00 am','2:00 pm','4:00 pm','5:00 pm'];
+const preferences=['Any time','2 pm or later','4 pm or later'];
+const initial=()=>({day:0,slot:null,from:0,view:0,taken:[[2],[1],[0,1,2,3]],notice:'',warning:false});
+let state=initial();
+const isFree=(s,i)=>Number.isInteger(i)&&i>=0&&i<times.length&&!s.taken[s.day].includes(i);
+const freeSlots=s=>times.map((_,i)=>i).filter(i=>isFree(s,i));
+const matches=s=>freeSlots(s).filter(i=>i>=s.from);
+function act(s,action,n,clash=false){
+ if(action==='reset')return initial();
+ if(action==='again'&&s.view===2)return {...s,slot:null,from:0,view:0,notice:'',warning:false};
+ if(s.view===0){
+  if(action==='day'&&days[n])return {...s,day:n,slot:null,from:0,notice:'',warning:false};
+  if(action==='from'&&preferences[n])return {...s,from:n,slot:null,notice:'',warning:false};
+  if(action==='slot'&&isFree(s,n))return {...s,slot:n,notice:'You selected '+times[n]+'. Review it before confirming.',warning:false};
+  if(action==='suggest'){
+   const i=matches(s)[0];
+   if(i===undefined)return {...s,slot:null,warning:true,notice:'No free time matches. Try another day or change your preference.'};
+   return {...s,slot:i,warning:false,notice:'Suggested '+times[i]+'. This is the earliest free time that fits your preference.'};
+  }
+  if(action==='review'&&isFree(s,s.slot))return {...s,view:1,notice:'',warning:false};
+ }
+ if(s.view===1){
+  if(action==='change')return {...s,view:0,slot:null,notice:'',warning:false};
+  if(action==='confirm'){
+   const taken=s.taken.map(list=>list.slice());
+   if(clash&&isFree(s,s.slot))taken[s.day].push(s.slot);
+   if(!isFree({...s,taken},s.slot))return {...s,taken,view:0,slot:null,warning:true,notice:times[s.slot]+' was just taken. No booking was made. Choose another time or day.'};
+   taken[s.day].push(s.slot);
+   return {...s,taken,view:2,notice:'',warning:false};
+  }
+ }
+ return s;
+}
+</script>
+<script>
+'use strict';
+const panel=document.querySelector('#panel'),steps=document.querySelector('#steps');
+if(location.protocol==='https:'||location.protocol==='http:')document.querySelector('#extras').hidden=false;
+function summary(s){
+ return [['Session','CV review'],['Date',days[s.day]],['Start',times[s.slot]+' IST'],['Duration','30 minutes'],['Format','Online']].map(([label,value])=>'<div class="row"><span>'+label+'</span><b>'+value+'</b></div>').join('');
+}
+function choose(s){
+ const count=freeSlots(s).length;
+ let html='<h2 tabindex="-1">Choose a day</h2><div class="days" role="group" aria-label="Sample dates">';
+ days.forEach((d,i)=>{
+  const n=times.length-s.taken[i].length;
+  html+='<button class="day" data-act="day" data-n="'+i+'" aria-pressed="'+(i===s.day)+'">'+d+'<span>'+(n?n+' open':'Full')+'</span></button>';
+ });
+ html+='</div>';
+ if(s.warning)html+='<div class="msg warn" role="alert">'+s.notice+'</div>';
+ if(!count)return html+'<div class="msg"><strong>No times available on '+days[s.day]+'.</strong>Choose another day to see open times.</div>';
+ html+='<div class="group">Pick a time <span class="mini">· India time</span></div><div class="times" role="group" aria-label="Start times">';
+ times.forEach((t,i)=>{
+  const free=isFree(s,i),selected=s.slot===i;
+  html+='<button class="slot" data-act="slot" data-n="'+i+'" aria-pressed="'+selected+'" '+(free?'':'disabled')+'><span>'+t+'</span><small>'+(selected?'Selected':free?'Open':'Taken')+'</small></button>';
+ });
+ html+='</div><div class="group"><label for="pref">Or get a suggestion</label></div><div class="picker"><select id="pref">'+preferences.map((p,i)=>'<option value="'+i+'" '+(i===s.from?'selected':'')+'>'+p+'</option>').join('')+'</select><button data-act="suggest">Suggest a time</button></div>';
+ if(s.notice&&!s.warning)html+='<div class="msg" role="status">'+s.notice+'</div>';
+ html+='<div class="actions"><button class="primary" data-act="review" '+(isFree(s,s.slot)?'':'disabled')+'>Review time</button></div>';
+ return html;
+}
+function render(focus){
+ const s=state;
+ steps.innerHTML=['1  Choose','2  Review','3  Result'].map((name,i)=>i===s.view?'<b aria-current="step">'+name+'</b>':'<span>'+name+'</span>').join('<i></i>');
+ if(s.view===0)panel.innerHTML=choose(s);
+ else if(s.view===1)panel.innerHTML='<h2 tabindex="-1">Review your time</h2><p class="lead">Check the date and time. Your choice is still open to others.</p>'+summary(s)+'<label class="test"><input id="clash" type="checkbox"><span><b>Simulate a clash</b>Let someone else take this time just before you confirm.</span></label><div class="actions"><button data-act="change">Change time</button><button class="primary" data-act="confirm">Confirm demo</button></div>';
+ else panel.innerHTML='<div class="tick" aria-hidden="true">✓</div><h2 tabindex="-1">Demo confirmed</h2><p class="lead">This time is now taken in this tab. No real appointment was made and no message was sent.</p>'+summary(s)+'<div class="actions"><button class="primary" data-act="again">Choose another time</button></div>';
+ if(focus){
+  const el=panel.querySelector(focus)||panel.querySelector('h2');
+  el.focus({preventScroll:true});
+  el.scrollIntoView({block:'nearest'});
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]');
+ if(!b||b.disabled)return;
+ const action=b.dataset.act, n=Number(b.dataset.n);
+ const clash=document.querySelector('#clash');
+ state=act(state,action,n,Boolean(clash&&clash.checked));
+ const selector=action==='day'||action==='slot'?'[data-act="'+action+'"][data-n="'+n+'"]':action==='suggest'?'[data-act="suggest"]':'h2';
+ render(selector);
+});
+document.addEventListener('change',e=>{
+ if(e.target.id!=='pref')return;
+ state=act(state,'from',Number(e.target.value));
+ render('#pref');
+});
+render();
+</script>
+</body>
+</html>
