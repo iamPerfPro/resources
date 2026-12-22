@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Your child’s first Python® lesson | Bridge With Code</title>
+  <meta name="description" content="Turn 2 + 3 into a first line of Python code. Try three sums and get a free four-page maths lesson for ages 5–7, with answers for grown-ups.">
+  <meta name="theme-color" content="#fffaf0">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://iamperfpro.github.io/resources/learnpython/">
+  <meta property="og:title" content="Your child’s first Python® lesson">
+  <meta property="og:description" content="A free, four-page maths activity to try together. Ages 5–7.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iamperfpro.github.io/resources/learnpython/">
+  <meta property="og:image" content="https://iamperfpro.github.io/resources/learnpython/lesson.jpg">
+  <meta property="og:image:alt" content="Two blue dots plus three orange dots. What will print(2 + 3) show?">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="bridge.svg" type="image/svg+xml">
+  <link rel="preload" href="dm-sans-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="lesson.css">
+  <script defer src="lesson.js"></script>
+</head>
+<body>
+  <header class="wrap top">
+    <div class="brand"><img src="bridge.svg" width="48" height="44" alt="">Bridge With Code</div>
+    <a class="preview" id="preview" href="Python-Maths-Free-Sample.pdf">
+      <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+      Preview lesson
+    </a>
+  </header>
+  <main class="wrap">
+    <div class="lesson">
+      <section class="copy" aria-labelledby="headline">
+        <div class="age">
+          <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><path d="m14 1 3.8 8.4 9.1 1.1-6.8 6.1 1.8 9.1-7.9-4.5-8 4.5 1.8-9.1-6.7-6.1 9.1-1.1Z" fill="#ffc839" stroke="#213357" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          Ages 5–7 <span></span> With a grown-up
+        </div>
+        <h1 id="headline">Your child’s first<br><em>Python<sup>®</sup><svg viewBox="0 0 232 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 16Q102 -1 227 11M20 18Q111 4 214 15" stroke="#ffb12d" stroke-width="5" fill="none" stroke-linecap="round"/></svg></em> lesson.</h1>
+        <p class="lead">Start with a sum they already know. Count the dots together, guess the answer and see how one line of code works.</p>
+        <div class="actions">
+          <a class="download" href="Python-Maths-Free-Sample.pdf" download="Python-Maths-Free-Sample.pdf">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+            Download free PDF
+          </a>
+          <a class="open" href="Python-Maths-Free-Sample.pdf" target="_blank" rel="noopener">Open PDF <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 16 12-12M5 4h11v11"/></svg></a>
+        </div>
+        <p class="fine">4 pages &nbsp;·&nbsp; Print or fill on screen &nbsp;·&nbsp; No sign-up</p>
+      </section>
+      <section class="activity" aria-label="Practise adding dots">
+        <div class="notebook">
+          <div class="spiral" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="rule"></div>
+          <div class="tab">
+            <span id="count">Question 1 of 3</span>
+            <span class="steps" aria-hidden="true"><b class="active"></b><b></b><b></b></span>
+          </div>
+          <h2>What will the code show?</h2>
+          <div class="sum" aria-hidden="true">
+            <div id="left"><i></i><i></i></div><span>+</span>
+            <div id="right"><i></i><i></i><i></i></div>
+          </div>
+          <div class="code"><code id="code"><span>print</span>(<b>2</b> + <b>3</b>)</code></div>
+          <div class="answers" role="group" aria-label="Choose the answer" hidden>
+            <button type="button">4</button><button type="button">5</button><button type="button">6</button>
+          </div>
+          <div class="feedback" aria-live="polite" aria-atomic="true">
+            <span id="hint">Count the dots, then pick a number.</span>
+            <button id="next" type="button" hidden>Next sum →</button>
+          </div>
+          <noscript><p class="nojs">2 blue dots and 3 orange dots make 5.</p></noscript>
+        </div>
+        <svg class="pencil" viewBox="0 0 58 260" aria-hidden="true">
+          <g stroke="#1b2846" stroke-width="2.5" stroke-linejoin="round">
+            <path d="M9 40V18Q9 6 20 6h18q11 0 11 12v22Z" fill="#ff897f"/>
+            <path d="M9 40h40v153l-20 56-20-56Z" fill="#ffce44"/>
+            <path d="M9 193 29 249 49 193Q44 182 37 193Q29 182 21 193Q15 182 9 193Z" fill="#ffddb1"/>
+            <path d="M21 193V48h16v145Q29 182 21 193Z" stroke-width="1.6" fill="#ffaf2e"/>
+            <path d="M9 193V49h5v139Z" stroke="none" fill="#ffe58d"/>
+            <path d="M22 229q7-5 14 0l-7 20Z" fill="#1b2846"/>
+            <rect x="7" y="29" width="44" height="20" rx="3" fill="#9cdbc3"/>
+            <path d="M7 36h44m-44 6h44" opacity=".6" stroke-width="1.4"/>
+            <path d="M18 13h12" stroke="white" stroke-linecap="round" stroke-width="4" opacity=".7"/>
+          </g>
+        </svg>
+        <svg class="rays" aria-hidden="true" viewBox="0 0 80 70"><path d="m44 48-22-31m36 23-1-33M34 62 4 49" stroke="#fa8553" stroke-linecap="round" stroke-width="6" fill="none"/></svg>
+        <svg class="shine" viewBox="0 0 73 70" aria-hidden="true"><path d="M27 6Q27 32 50 33Q30 35 27 62Q23 37 4 33Q25 30 27 6Z" stroke="#162e53" stroke-width="2.2" fill="#ffcc39"/><path d="M57 2Q56 14 46 15Q56 16 57 27Q59 16 69 15Q59 14 57 2Z" fill="#ef7650"/></svg>
+      </section>
+    </div>
+    <section class="more" aria-labelledby="more-title">
+      <svg class="books" width="70" height="64" viewBox="0 0 80 72" aria-hidden="true">
+        <g stroke="#152a4f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+          <g transform="rotate(4 39 53)">
+            <path d="M69 66H16C2 66 2 47 16 47h53Z" fill="#ff966b"/>
+            <path d="M72 62H20a5 5 0 0 1 0-10h52q-4 5 0 10Z" fill="#fffdf7"/>
+          </g>
+          <g transform="rotate(-5 41 40)">
+            <path d="M12 47h51c14 0 14-18 0-18H12Z" fill="#fdd35a"/>
+            <path d="M9 43h51a5 5 0 0 0 0-10H9q4 5 0 10Z" fill="#fffdf7"/>
+            <path d="M25 39v14l5-4 5 4V39Z" fill="#4d7bec"/>
+          </g>
+          <g transform="rotate(7 40 18)">
+            <path d="M66 29H22C9 29 9 11 22 11h44Z" fill="#6fc6aa"/>
+            <path d="M68 25H26a5 5 0 0 1 0-10h42q-4 5 0 10Z" fill="#fffdf7"/>
+          </g>
+        </g>
+      </svg>
+      <div class="blurb">
+        <h2 id="more-title">My First Python Maths Workbook</h2>
+        <p>20 pages of sums, coding puzzles and a two-line program to write together.</p>
+      </div>
+      <!-- Keep the URL empty until the full workbook has a live Topmate product page. -->
+      <div class="release" data-workbook-url="">
+        <span>Coming soon</span>
+        <a hidden>Get the full workbook ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Bridge With Code</span>
+    <small>Python is a registered trademark of the Python Software Foundation. This is an independent lesson.</small>
+  </footer>
+  <dialog aria-labelledby="preview-title">
+    <div class="viewer-top">
+      <strong id="preview-title">Free lesson preview</strong>
+      <button type="button" id="close" autofocus aria-label="Close preview"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M4 16 16 4"/></svg></button>
+    </div>
+    <div class="page"><img id="sheet" width="757" height="1070" alt=""></div>
+    <div class="viewer-nav">
+      <button type="button" id="prev-page" aria-label="Previous page">←</button>
+      <span id="page-number" aria-live="polite">1 / 4</span>
+      <button type="button" id="next-page" aria-label="Next page">→</button>
+      <a href="Python-Maths-Free-Sample.pdf" download="Python-Maths-Free-Sample.pdf">Download PDF</a>
+    </div>
+  </dialog>
+</body>
+</html>
