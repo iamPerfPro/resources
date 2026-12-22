@@ -46,8 +46,7 @@ sup{vertical-align:top;font-size:.295em;display:inline-block;line-height:1;margi
 .download{background:var(--blue);color:#fff;box-shadow:0 4px 0 #113594}
 .download:hover{background:#183eae;transform:translateY(-2px)}
 .buy{background:var(--green);color:white;box-shadow:0 4px 0 #0b4f43}
-.buy[aria-disabled]{background:#d8efe6;color:#165847;box-shadow:inset 0 0 0 1.5px #98caba,0 4px 0 #90beae;cursor:default}
-.buy[href]:hover{background:#0a4e42;transform:translateY(-2px)}
+.buy:hover{background:#0a4e42;transform:translateY(-2px)}
 .fine{margin-top:10px;font-size:14px;color:#516079;gap:10px;flex-wrap:wrap}
 .open{gap:4px;color:#294979}
 .fine span::before{content:"·";margin-right:10px}
@@ -155,8 +154,7 @@ body:has(dialog[open]){overflow:hidden}
             <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
             Download free PDF
           </a>
-          <!-- Set data-workbook-url to the Topmate product URL when ready. -->
-          <a class="buy" role="link" aria-disabled="true" data-workbook-url="">Buy full version</a>
+          <a class="buy" href="https://topmate.io/iamperfpro/2475151">Buy full version</a>
         </div>
         <p class="fine">
           <a class="open" href="Python-Maths-Free-Sample.pdf" target="_blank" rel="noopener">Open 4-page sample <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 16 12-12M5 4h11v11"/></svg></a>
@@ -299,12 +297,6 @@ dialog.addEventListener('keydown',e=>{
 dialog.addEventListener('click',e=>{
   if (e.target===dialog) dialog.close();
 });
-const buy=document.querySelector('.buy');
-const product=buy.dataset.workbookUrl.trim();
-if(/^https:\/\/(?:www\.)?topmate\.io\//i.test(product)){
-  buy.href=product;
-  buy.removeAttribute('aria-disabled');
-}
 
 // The four preview pages are embedded so the viewer works offline.
 const previews = [
